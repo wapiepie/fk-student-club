@@ -1,0 +1,7 @@
+config.php
+uploads/*
+!uploads/.gitkeep
+QR_Codes/*
+!QR_Codes/.gitkeep
+lib/phpqrcode/cache/*
+!lib/phpqrcode/cache/.gitkeep
