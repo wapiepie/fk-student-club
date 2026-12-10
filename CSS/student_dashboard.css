@@ -1,0 +1,482 @@
+/* ==========================================================================
+   1. General Body & Typography Layout
+   ========================================================================== */
+body {
+    margin: 0;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e9eef5 100%);
+    min-height: 100vh;
+    color: #4a5a6a;
+}
+
+/* ==========================================================================
+   2. Fixed Sidebar Navigation
+   ========================================================================== */
+.sidebar {
+    width: 260px;
+    background: linear-gradient(180deg, #FFC72C 0%, #E6B000 100%);
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding: 25px 20px;
+    color: #e8edf2;
+    overflow-y: auto;
+    z-index: 100;
+    box-sizing: border-box;
+}
+
+.sidebar .logo {
+    width: 130px;
+    display: block;
+    margin: 0 auto 15px auto;
+    background: white;
+    border-radius: 15px;
+    padding: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.sidebar-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #e8edf2;
+    text-align: center;
+    margin-bottom: 25px;
+    line-height: 1.4;
+    padding: 0 5px;
+}
+
+.sidebar ul { 
+    list-style: none; 
+    padding: 0; 
+    margin: 0; 
+}
+
+.sidebar ul li { 
+    margin: 8px 0; 
+}
+
+.sidebar ul li a {
+    color: #e8edf2;
+    text-decoration: none;
+    display: block;
+    padding: 12px 15px;
+    border-radius: 12px;
+    font-weight: 500;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.sidebar ul li a:hover { 
+    background: rgba(255, 255, 255, 0.15); 
+    transform: translateX(5px); 
+}
+
+/* ==========================================================================
+   3. Topbar & Dropdown Profile Management
+   ========================================================================== */
+.topbar {
+    margin-left: 260px;
+    height: 70px;
+    background: #ffffff;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0 35px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 99;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.profile-wrapper { 
+    display: flex; 
+    align-items: center; 
+    cursor: pointer; 
+    position: relative;
+    background: #f0f2f5;
+    padding: 6px 15px;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+}
+
+.profile-wrapper:hover {
+    background: #e6e9ef;
+    transform: translateY(-2px);
+}
+
+.profile-circle { 
+    width: 38px; 
+    height: 38px; 
+    border-radius: 50%; 
+    background: linear-gradient(135deg, #5a7c9e, #3a5a7a);
+    color: #fff; 
+    display: flex;
+    justify-content: center; 
+    align-items: center; 
+    font-weight: bold; 
+    margin-right: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.dropdown-icon {
+    font-size: 12px;
+    color: #5a6e7c;
+    margin-left: 5px;
+}
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-content-top {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 55px;
+    background: white;
+    min-width: 160px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    z-index: 100;
+    font-size: 13px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.dropdown:hover .dropdown-content-top,
+.profile-wrapper:hover + .dropdown-content-top {
+    display: block;
+}
+
+.dropdown-content-top a {
+    display: block;
+    padding: 12px 18px;
+    color: #4a5a6a;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.dropdown-content-top a:last-child {
+    border-bottom: none;
+}
+
+.dropdown-content-top a:hover { 
+    background: #f5f7fa;
+    color: #3a7a5e;
+}
+
+/* ==========================================================================
+   4. Main Content Canvas & Structured Data Cards
+   ========================================================================== */
+.content {
+    margin-left: 260px;
+    padding: 100px 30px 30px 30px;
+    min-height: calc(100vh - 130px);
+    box-sizing: border-box;
+}
+
+.profile-data {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+    margin-bottom: 30px;
+}
+
+.profile-data:hover {
+    transform: translateY(-3px);
+}
+
+.profile-data h3 {
+    color: #2c3e4e;
+    font-size: 20px;
+    font-weight: 600;
+    margin: 30px 0 15px 0;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.profile-data h3:first-child {
+    margin-top: 0;
+}
+
+.profile-data h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 50px;
+    height: 3px;
+    background: linear-gradient(135deg, #3a7a5e, #2a5a4e);
+    border-radius: 3px;
+}
+
+/* Standard Data Fields */
+.profile-data .field {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.profile-data .field:last-child {
+    border-bottom: none;
+}
+
+.profile-data .field label {
+    font-weight: 600;
+    color: #3a5a6e;
+    font-size: 14px;
+    flex: 1;
+}
+
+.profile-data .field span {
+    color: #6a7a8a;
+    font-weight: 500;
+    font-size: 14px;
+    text-align: right;
+}
+
+/* ==========================================================================
+   5. Dynamic Lists & Integrated Attendance Status Badges
+   ========================================================================== */
+.profile-data ul { 
+    list-style: none; 
+    padding: 0; 
+    margin: 0 0 20px 0; 
+}
+
+.profile-data ul li {
+    background: #f9fafc;
+    padding: 14px 20px 14px 45px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    position: relative;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+    color: #5a6e7c;
+    font-size: 14px;
+}
+
+/* UTF-8 Standard Calendar Pseudo-element Indicator */
+.profile-data ul li::before { 
+    content: "📅"; 
+    position: absolute; 
+    left: 15px; 
+    font-size: 14px; 
+}
+
+.profile-data ul li:hover { 
+    border-color: #d4e0d4;
+    background: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transform: translateX(5px); 
+}
+
+/* Visual Status Badge Hierarchy */
+.status-badge {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-block;
+    margin-left: 10px;
+    text-transform: capitalize;
+}
+
+.status-present  { background-color: #d4edda; color: #155724; }
+.status-late     { background-color: #fff3cd; color: #856404; }
+.status-absent   { background-color: #f8d7da; color: #721c24; }
+.status-volunteer{ background-color: #cce5ff; color: #004085; }
+
+/* Empty Data Fallbacks */
+.profile-data p.no-data {
+    background: #f9fafc;
+    color: #8a9aaa;
+    text-align: center;
+    font-style: italic;
+    padding: 15px;
+    border-radius: 12px;
+    margin: 10px 0;
+    border: 1px dashed #e1e5eb;
+}
+
+/* ==========================================================================
+   6. Standalone Scanning Components & Subsystem Extensions
+   ========================================================================== */
+.alert { 
+    padding: 12px 15px; 
+    border-radius: 8px; 
+    margin-bottom: 20px; 
+    font-size: 13px; 
+    font-weight: 500; 
+}
+
+.alert-success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+.alert-warning { background-color: #fff3cd; color: #856404; border: 1px solid #ffeeba; }
+.alert-danger  { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+
+.qr-card {
+    background: linear-gradient(135deg, #f0f4f8, #e4ecf5);
+    border: 2px dashed #bac7d5;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.qr-card input[type="text"] {
+    width: 70%;
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.qr-card button {
+    background: linear-gradient(135deg, #3a7a5e, #2a5a4e);
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.qr-card button:hover {
+    background: linear-gradient(135deg, #2a5a4e, #1e4e3a);
+    transform: translateY(-2px);
+}
+
+/* Graphic UI Elements for Generator Module */
+.generator-card {
+    background: white;
+    border: 1px solid #e1e8ed;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    max-width: 650px;
+    margin-bottom: 30px;
+}
+
+.generator-card label {
+    display: block;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.generator-card select {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 1px solid #ccd6dd;
+    font-family: inherit;
+    font-size: 14px;
+    color: #333;
+    background-color: #fcfcfc;
+    margin-bottom: 20px;
+    outline: none;
+    cursor: pointer;
+    transition: border 0.2s ease;
+}
+
+.generator-card select:focus {
+    border-color: #3a7a5e;
+    background-color: #fff;
+}
+
+.btn-generate {
+    background: linear-gradient(135deg, #3a7a5e, #2a5a4e);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-generate:hover {
+    background: linear-gradient(135deg, #2a5a4e, #1e4e3a);
+    transform: translateY(-2px);
+}
+
+.output-card {
+    background: #fcfdfe;
+    border: 2px dashed #3a7a5e;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    max-width: 400px;
+    margin-top: 25px;
+}
+
+.output-card img {
+    max-width: 100%;
+    height: auto;
+    border: 8px solid white;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    margin-bottom: 15px;
+}
+
+/* ==========================================================================
+   7. Footer
+   ========================================================================== */
+.footer {
+    text-align: center;
+    padding: 20px 15px;
+    background: #ffffff;
+    color: #8a9aaa;
+    font-weight: 500;
+    margin-left: 260px;
+    font-size: 12px;
+    border-top: 1px solid #eef2f5;
+    box-sizing: border-box;
+}
+
+/* ==========================================================================
+   8. Responsive Mobile Layout Adjustments
+   ========================================================================== */
+@media screen and (max-width: 768px) {
+    .sidebar { width: 200px; }
+    .topbar  { margin-left: 200px; padding: 0 20px; }
+    .content { margin-left: 200px; padding: 90px 20px 20px 20px; }
+    .footer  { margin-left: 200px; }
+    
+    .profile-data .field {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+    
+    .profile-data ul li {
+        padding: 12px 15px 12px 35px;
+        font-size: 13px;
+    }
+    
+    .profile-data ul li::before { left: 10px; }
+}
+
+@media screen and (max-width: 576px) {
+    .sidebar { transform: translateX(-100%); width: 250px; }
+    .topbar  { margin-left: 0; width: 100%; }
+    .content { margin-left: 0; padding: 85px 15px 15px 15px; }
+    .footer  { margin-left: 0; }
+}

@@ -1,0 +1,493 @@
+/* ==========================================================================
+   1. Body & Typography
+   ========================================================================== */
+body {
+    margin: 0;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e9eef5 100%);
+    color: #4a5a6a;
+    min-height: 100vh;
+}
+
+/* ==========================================================================
+   2. Sidebar
+   ========================================================================== */
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding: 25px 20px;
+    background: linear-gradient(180deg, #FFC72C 0%, #E6B000 100%);
+    color: #e8f2ea;
+    overflow-y: auto;
+    z-index: 100;
+    box-sizing: border-box;
+}
+
+.sidebar .logo {
+    width: 130px;
+    display: block;
+    margin: 0 auto 15px auto;
+    background: white;
+    border-radius: 15px;
+    padding: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+.sidebar-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #e8edf2;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar ul li {
+    margin: 8px 0;
+}
+
+.sidebar ul li a {
+    display: block;
+    padding: 12px 15px;
+    color: #e8edf2;
+    font-weight: 500;
+    font-size: 14px;
+    text-decoration: none;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.sidebar ul li a:hover {
+    background: rgba(255,255,255,0.15);
+    transform: translateX(5px);
+}
+
+/* ==========================================================================
+   3. Topbar & Profile Dropdown
+   ========================================================================== */
+.topbar {
+    margin-left: 260px;
+    height: 70px;
+    background: #ffffff;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0 35px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    z-index: 99;
+}
+
+.profile-wrapper {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+    padding: 5px 10px;
+    max-width: 150px;
+}
+
+.profile-circle, .profile-circle-img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    margin-right: 10px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.profile-circle {
+    background: linear-gradient(135deg, #5a7c9e, #3a5a7a);
+    color: #fff;
+    font-weight: bold;
+}
+
+.profile-circle-img {
+    object-fit: cover;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.profile-circle-img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.dropdown-icon {
+    font-size: 12px;
+    color: #5a6e7c;
+    margin-left: 5px;
+}
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-content-top {
+    display: none;
+    position: absolute;
+    top: calc(100% + 5px);
+    right: 0;
+    min-width: 160px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border: 1px solid rgba(0,0,0,0.05);
+    z-index: 100;
+    font-size: 13px;
+    overflow: hidden;
+}
+
+.dropdown:hover .dropdown-content-top,
+.profile-wrapper:hover + .dropdown-content-top {
+    display: block;
+}
+
+.dropdown-content-top a {
+    display: block;
+    padding: 12px 18px;
+    color: #4a5a6a;
+    text-decoration: none;
+    border-bottom: 1px solid #f0f0f0;
+    transition: all 0.3s ease;
+}
+
+.dropdown-content-top a:last-child {
+    border-bottom: none;
+}
+
+.dropdown-content-top a:hover {
+    background: #f5f7fa;
+    color: #3a7a5e;
+}
+
+/* ==========================================================================
+   4. Main Content
+   ========================================================================== */
+.content {
+    margin-left: 260px;
+    padding: 100px 30px 30px 30px;
+    min-height: calc(100vh - 130px);
+    box-sizing: border-box;
+}
+
+.profile-data {
+    background: #fff;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+    margin-bottom: 30px;
+    transition: transform 0.3s ease;
+}
+
+.profile-data:hover {
+    transform: translateY(-3px);
+}
+
+.profile-data h3 {
+    color: #2c3e4e;
+    font-size: 20px;
+    font-weight: 600;
+    margin: 30px 0 15px 0;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.profile-data h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    background: linear-gradient(135deg, #3a7a5e, #2a5a4e);
+    border-radius: 3px;
+}
+
+/* Profile form fields */
+.profile-data .field {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.profile-data .field:last-child {
+    border-bottom: none;
+}
+
+.profile-data .field label {
+    font-weight: 600;
+    color: #3a5a6e;
+    font-size: 14px;
+    flex: 1;
+}
+
+.profile-data .field span {
+    color: #6a7a8a;
+    font-weight: 500;
+    font-size: 14px;
+    text-align: right;
+}
+
+/* ==========================================================================
+   5. Footer
+   ========================================================================== */
+.footer {
+    text-align: center;
+    padding: 20px 15px;
+    background: #fff;
+    color: #8a9aaa;
+    font-weight: 500;
+    margin-left: 260px;
+    font-size: 12px;
+    border-top: 1px solid #eef2f5;
+    box-sizing: border-box;
+}
+
+/* ==========================================================================
+   6. Responsive
+   ========================================================================== */
+@media screen and (max-width: 768px) {
+    .sidebar { width: 200px; }
+    .topbar { margin-left: 200px; padding: 0 20px; }
+    .content { margin-left: 200px; padding: 90px 20px 20px 20px; }
+    .footer { margin-left: 200px; }
+    .profile-data .field { flex-direction: column; align-items: flex-start; gap: 5px; }
+}
+
+@media screen and (max-width: 576px) {
+    .sidebar { transform: translateX(-100%); width: 250px; }
+    .topbar { margin-left: 0; width: 100%; }
+    .content { margin-left: 0; padding: 85px 15px 15px 15px; }
+    .footer { margin-left: 0; }
+}
+
+
+
+.profile-data form .field {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr) 36px;
+    align-items: center;
+    column-gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.profile-data form .field label {
+    font-weight: 600;
+    color: #3a5a6e;
+    font-size: 14px;
+    flex: unset;
+}
+
+.field-value,
+.membership-text {
+    color: #6a7a8a;
+    font-weight: 500;
+    font-size: 14px;
+    text-align: right;
+    min-width: 0;
+    word-break: break-word;
+}
+
+.edit-input {
+    display: none;
+    width: 100%;
+    max-width: 300px;
+    justify-self: end;
+    padding: 8px 11px;
+    border: 1.5px solid #316251;
+    border-radius: 8px;
+    outline: none;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    font-size: 13px;
+    color: #334155;
+    box-sizing: border-box;
+    background: #fff;
+}
+
+.edit-input:focus {
+    border-color: #276a5b;
+    box-shadow: 0 0 0 3px rgba(255, 79, 163, 0.15);
+}
+
+.field.is-editing .field-value {
+    display: none;
+}
+
+.field.is-editing .edit-input {
+    display: block;
+}
+
+.field.is-editing .edit-icon:not(.photo-edit) {
+    display: none;
+}
+
+.edit-icon {
+    color: #125644 ;
+    cursor: pointer;
+    font-size: 15px ;
+    text-align: center ;
+    user-select: none;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.edit-icon:hover {
+    transform: scale(1.18);
+    opacity: 0.85;
+}
+
+.edit-input,
+select.edit-input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #dce3ea;
+    border-radius: 10px;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    font-size: 14px;
+    color: #2c3e4e;
+    background: #f9fafc;
+    outline: none;
+}
+
+select.edit-input:focus {
+    border-color: #3a7a5e;
+    box-shadow: 0 0 0 4px rgba(58,122,94,0.13);
+}
+
+.photo-section {
+    grid-template-columns: 180px minmax(0, 1fr) ;
+    align-items: center ;
+}
+
+.profile-photo-box {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.profile-photo-box .main-profile-img,
+.profile-photo-box img {
+    width: 110px!;
+    height: 110px ;
+    min-width: 110px ;
+    max-width: 110px ;
+    min-height: 110px ;
+    max-height: 110px ;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+   border: 4px solid #3a7a5e ;
+    box-shadow: 0 0 0 5px rgba(58, 122, 94, 0.12),
+                0 6px 18px rgba(0,0,0,0.12) ;
+    border-radius: 50% ;
+}
+
+.photo-input {
+    display: none ;
+}
+
+.membership-field {
+    grid-template-columns: 180px minmax(0, 1fr) ;
+}
+
+.save-button {
+    margin-top: 22px;
+    text-align: right;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #3a7a5e, #2a5a4e) ;
+    color: #fff ;
+    border: none ;
+    box-shadow: 0 5px 14px rgba(58, 122, 94, 0.28) ;
+    padding: 10px 22px;
+    border-radius: 10px;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    opacity: 0.92;
+}
+
+.alert {
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    margin: 12px 0 18px 0;
+}
+
+.alert-success {
+    background: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+}
+
+.alert-danger {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+
+/* Small topbar profile photo */
+.topbar .profile-circle-img {
+    width: 38px ;
+    height: 38px ;
+     border: 2px solid #3a7a5e ;
+    border-radius: 50% ;
+    object-fit: cover;
+    margin-right: 8px;
+}
+
+@media screen and (max-width: 768px) {
+    .profile-data form .field,
+    .photo-section,
+    .membership-field {
+        grid-template-columns: 1fr ;
+        row-gap: 8px;
+        align-items: flex-start ;
+    }
+
+    .field-value,
+    .membership-text {
+        text-align: left;
+    }
+
+    .edit-input {
+        justify-self: start;
+        max-width: 100%;
+    }
+
+    .profile-photo-box {
+        justify-content: flex-start;
+    }
+
+    .save-button {
+        text-align: left;
+    }
+}
+

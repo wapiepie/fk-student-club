@@ -1,0 +1,469 @@
+/* =========================================================
+   ADMIN MANAGE USERS CSS
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e9eef5 100%);
+    min-height: 100vh;
+    color: #4a5a6a;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* =========================================================
+   SIDEBAR
+   ========================================================= */
+
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding: 25px 20px;
+    background: linear-gradient(180deg, #1a2a3a 0%, #2c3e4e 100%);
+    color: #e8edf2;
+    overflow-y: auto;
+    z-index: 100;
+}
+
+.sidebar .logo {
+    width: 130px;
+    display: block;
+    margin: 0 auto 15px auto;
+    background: #ffffff;
+    border-radius: 15px;
+    padding: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+.sidebar-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #e8edf2;
+    text-align: center;
+    margin-bottom: 25px;
+    line-height: 1.4;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar ul li {
+    margin: 8px 0;
+}
+
+.sidebar ul li a {
+    display: block;
+    padding: 12px 15px;
+    color: #e8edf2;
+    font-weight: 500;
+    font-size: 14px;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.sidebar ul li a:hover {
+    background: rgba(255,255,255,0.15);
+    transform: translateX(5px);
+}
+
+/* =========================================================
+   TOPBAR
+   ========================================================= */
+
+.topbar {
+    margin-left: 260px;
+    height: 70px;
+    background: #ffffff;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0 35px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 99;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 18px; /* ini buat kawasan hover lebih panjang */
+}
+
+.profile-wrapper {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    gap: 8px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    transition: 0.25s ease;
+}
+
+.profile-wrapper:hover {
+    background: #f4faf6;
+}
+
+/* dropdown menu */
+.dropdown-content-top {
+    display: block;
+    position: absolute;
+    right: 0;
+    top: 50px; 
+    min-width: 160px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border: 1px solid rgba(0,0,0,0.05);
+    overflow: hidden;
+    z-index: 999;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(6px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+
+.dropdown::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 42px;
+    width: 170px;
+    height: 25px;
+    background: transparent;
+}
+
+/* bila hover parent, menu kekal keluar */
+.dropdown:hover .dropdown-content-top {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.dropdown-content-top a {
+    display: block;
+    padding: 12px 18px;
+    color: #4a5a6a;
+    font-size: 13px;
+    border-bottom: 1px solid #f0f0f0;
+    transition: 0.25s ease;
+}
+
+.dropdown-content-top a:last-child {
+    border-bottom: none;
+}
+
+.dropdown-content-top a:hover {
+    background: #f4faf6;
+    color: #3a7a5e;
+}
+
+.profile-circle {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #3a7a5e, #2a5a4e);
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+    border: 3px solid #3a7a5e;
+    box-shadow: 0 0 0 4px rgba(58,122,94,0.14),
+                0 4px 12px rgba(0,0,0,0.14);
+}
+
+
+/* =========================================================
+   MAIN CONTENT
+   ========================================================= */
+
+.content {
+    margin-left: 260px;
+    padding: 100px 35px 35px 35px;
+    min-height: calc(100vh - 130px);
+}
+
+.profile-data {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+    margin-bottom: 30px;
+    border: 1px solid rgba(58,122,94,0.08);
+    overflow: hidden;
+}
+
+.profile-data h2 {
+    color: #2c3e4e;
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 25px 0;
+    padding-bottom: 12px;
+    position: relative;
+}
+
+.profile-data h2::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 55px;
+    height: 3px;
+    background: linear-gradient(135deg, #3a7a5e, #2a5a4e);
+    border-radius: 3px;
+}
+
+/* =========================================================
+   MESSAGE
+   ========================================================= */
+
+.profile-data p {
+    background: #d4edda;
+    color: #155724 ;
+    border: 1px solid #c3e6cb;
+    padding: 12px 15px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600 ;
+    margin-bottom: 18px;
+}
+
+/* =========================================================
+   ADD USER BUTTON
+   target inline button tanpa tukar PHP
+   ========================================================= */
+
+.profile-data > div {
+    margin-bottom: 20px ;
+}
+
+.profile-data > div a[href="registration.php"] {
+    display: inline-block ;
+    padding: 11px 18px ;
+    background: linear-gradient(135deg, #3a7a5e, #2a5a4e) ;
+    color: #ffffff ;
+    text-decoration: none ;
+    border-radius: 10px ;
+    font-size: 14px ;
+    font-weight: 700 ;
+    box-shadow: 0 8px 18px rgba(58,122,94,0.24) ;
+    transition: 0.25s ease ;
+}
+
+.profile-data > div a[href="registration.php"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(58,122,94,0.32) ;
+}
+
+/* =========================================================
+   USER TABLE
+   ========================================================= */
+
+table {
+    width: 100% ;
+    border-collapse: separate ;
+    border-spacing: 0 10px ;
+    border: none ;
+    margin-top: 10px;
+}
+
+table th {
+    background: #eef4f0 t;
+    color: #3a7a5e ;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding: 13px 16px ;
+    text-align: left;
+    border: none ;
+}
+
+table th:first-child {
+    border-radius: 12px 0 0 12px;
+}
+
+table th:last-child {
+    border-radius: 0 12px 12px 0;
+    text-align: center;
+}
+
+table td {
+    background: #f9fafc ;
+    color: #2c3e4e;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 15px 16px ;
+    border-top: 1px solid #eef2f5 ;
+    border-bottom: 1px solid #eef2f5 ;
+    border-left: none ;
+    border-right: none ;
+    vertical-align: middle;
+}
+
+table td:first-child {
+    border-left: 1px solid #eef2f5 ;
+    border-radius: 12px 0 0 12px;
+    font-weight: 700;
+    color: #3a5a6e;
+}
+
+table td:last-child {
+    border-right: 1px solid #eef2f5 ;
+    border-radius: 0 12px 12px 0;
+    text-align: center;
+    white-space: nowrap;
+}
+
+table tr:hover td {
+    background: #ffffff ;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+/* =========================================================
+   ACTION BUTTONS
+   target Edit/Delete links tanpa tukar PHP
+   ========================================================= */
+
+table td:last-child a {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    margin: 2px 4px;
+    transition: 0.25s ease;
+}
+
+/* Edit button */
+table td:last-child a:first-child {
+    background: #e6f4ec;
+    color: #2a5a4e ;
+    border: 1px solid #cce5d6;
+}
+
+table td:last-child a:first-child:hover {
+    background: #3a7a5e;
+    color: #ffffff ;
+    transform: translateY(-2px);
+}
+
+/* Delete button */
+table td:last-child a:last-child {
+    background: #fff0f0;
+    color: #c0392b ;
+    border: 1px solid #ffd2d2;
+}
+
+table td:last-child a:last-child:hover {
+    background: #c0392b;
+    color: #ffffff ;
+    transform: translateY(-2px);
+}
+
+/* remove ugly old separator | visually */
+table td:last-child {
+    color: transparent;
+}
+
+table td:last-child a {
+    color: initial;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.footer {
+    text-align: center;
+    padding: 20px 15px;
+    background: #ffffff;
+    color: #8a9aaa;
+    font-weight: 500;
+    margin-left: 260px;
+    font-size: 12px;
+    border-top: 1px solid #eef2f5;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media screen and (max-width: 768px) {
+    .sidebar {
+        width: 200px;
+    }
+
+    .topbar {
+        margin-left: 200px;
+        padding: 0 20px;
+    }
+
+    .content {
+        margin-left: 200px;
+        padding: 90px 20px 25px 20px;
+    }
+
+    .footer {
+        margin-left: 200px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .profile-data {
+        padding: 25px;
+    }
+}
+
+@media screen and (max-width: 576px) {
+    .sidebar {
+        transform: translateX(-100%);
+        width: 250px;
+    }
+
+    .topbar {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .content {
+        margin-left: 0;
+        padding: 85px 15px 20px 15px;
+    }
+
+    .footer {
+        margin-left: 0;
+    }
+
+    .profile-data {
+        padding: 22px;
+        border-radius: 16px;
+    }
+}
